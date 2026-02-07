@@ -56,11 +56,11 @@ export default function TodoList() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="タスクを入力..."
-          className="flex-1 px-4 py-3 rounded-lg bg-zinc-800 text-white placeholder-zinc-500 border border-zinc-700 focus:outline-none focus:border-pink-500 transition-colors"
+          className="flex-1 px-4 py-3 rounded-lg bg-zinc-800/50 text-white placeholder-zinc-500 border border-zinc-700/50 focus:outline-none focus:border-slate-500 focus:ring-1 focus:ring-slate-500/30 transition-all"
         />
         <button
           type="submit"
-          className="px-6 py-3 rounded-lg bg-pink-600 text-white font-medium hover:bg-pink-500 transition-colors"
+          className="px-6 py-3 rounded-lg bg-slate-600 text-white font-medium hover:bg-slate-500 transition-colors"
         >
           追加
         </button>
@@ -70,13 +70,13 @@ export default function TodoList() {
         {todos.map((todo) => (
           <li
             key={todo.id}
-            className="flex items-center gap-3 p-4 rounded-lg bg-zinc-800 border border-zinc-700 animate-in slide-in-from-top-2"
+            className="flex items-center gap-3 p-4 rounded-lg bg-zinc-800/50 border border-zinc-700/50 animate-in"
           >
             <input
               type="checkbox"
               checked={todo.completed}
               onChange={() => toggleTodo(todo.id)}
-              className="w-5 h-5 rounded accent-pink-500 cursor-pointer"
+              className="w-5 h-5 rounded accent-slate-500 cursor-pointer"
             />
             <span
               className={`flex-1 ${
@@ -87,7 +87,7 @@ export default function TodoList() {
             </span>
             <button
               onClick={() => deleteTodo(todo.id)}
-              className="px-3 py-1 rounded text-zinc-400 hover:bg-pink-600 hover:text-white transition-colors"
+              className="px-3 py-1 rounded text-zinc-500 hover:bg-red-900/30 hover:text-red-400 transition-colors"
             >
               削除
             </button>
