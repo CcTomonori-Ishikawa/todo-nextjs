@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore, useCallback } from "react";
 
 interface Todo {
   id: number;
@@ -8,24 +8,35 @@ interface Todo {
   completed: boolean;
 }
 
+const STORAGE_KEY = "todos-nextjs";
+
+function subscribe(callback: () => void) {
+  window.addEventListener("storage", callback);
+  return () => window.removeEventListener("storage", callback);
+}
+
+function getSnapshot(): string {
+  return localStorage.getItem(STORAGE_KEY) ?? "[]";
+}
+
+function getServerSnapshot(): string {
+  return "[]";
+}
+
 export default function TodoList() {
-  const [todos, setTodos] = useState<Todo[]>([]);
+  const todosRaw = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const todos: Todo[] = JSON.parse(todosRaw);
   const [input, setInput] = useState("");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem("todos-nextjs");
-    if (stored) {
-      setTodos(JSON.parse(stored));
-    }
     setMounted(true);
   }, []);
 
-  useEffect(() => {
-    if (mounted) {
-      localStorage.setItem("todos-nextjs", JSON.stringify(todos));
-    }
-  }, [todos, mounted]);
+  const setTodos = useCallback((next: Todo[]) => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    window.dispatchEvent(new StorageEvent("storage", { key: STORAGE_KEY }));
+  }, []);
 
   const addTodo = (e: React.FormEvent) => {
     e.preventDefault();
